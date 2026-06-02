@@ -1,0 +1,48 @@
+---
+analyze_github_profile:
+  description: |-
+    Analyze the GitHub profile at {github_profile_url} and extract comprehensive information including:
+    - Profile overview and bio
+    - Repository count and types
+    - Contribution activity and patterns
+    - Code quality indicators
+    - Project diversity and complexity
+    - Technical skills demonstrated
+    - Collaboration patterns (issues, PRs, etc.)
+    - Documentation quality
+  expected_output: A detailed technical analysis report covering all aspects of the
+    GitHub profile including statistics, patterns, and technical observations in markdown
+    format
+  agent: github_profile_analyst
+evaluate_from_hr_perspective:
+  description: |-
+    Evaluate the GitHub profile analysis from an HR and recruitment perspective. Focus on:
+    - What stands out positively to recruiters
+    - Red flags or areas of concern
+    - How the profile compares to ideal candidate profiles
+    - Professional presentation and branding
+    - Evidence of collaboration and teamwork
+    - Career progression indicators
+    - Alignment with industry standards and expectations
+  expected_output: An HR evaluation report highlighting strengths, weaknesses, and
+    overall impression from a hiring manager's perspective in markdown format
+  agent: hr_perspective_evaluator
+  context:
+  - analyze_github_profile
+create_improvement_recommendations:
+  description: |-
+    Based on the GitHub profile analysis and HR evaluation, create specific, actionable improvement recommendations. Include:
+    - Priority improvements with high impact
+    - Profile optimization suggestions
+    - Repository organization tips
+    - Documentation improvements
+    - Professional branding enhancements
+    - Contribution strategy recommendations
+    - Timeline for implementing changes
+    - Expected outcomes for each improvement
+  expected_output: A comprehensive improvement plan with prioritized actionable recommendations,
+    implementation steps, and expected impact on HR appeal in markdown format
+  agent: github_profile_improvement_strategist
+  context:
+  - analyze_github_profile
+  - evaluate_from_hr_perspective
